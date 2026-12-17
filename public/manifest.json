@@ -1,11 +1,12 @@
-{
-  "name": "AJ Academy — Arabic & Quranic Fluency",
-  "short_name": "AJ Academy",
-  "description": "Learn to speak, read, and understand Arabic with Mr. AJ",
+﻿{
+  "name": "Be-Kind English Academy",
+  "short_name": "Be-Kind Academy",
+  "description": "Learn • Speak • Communicate with Teacher Mustapha",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#06120e",
-  "theme_color": "#071a13",
+  "background_color": "#07090e",
+  "theme_color": "#07090e",
+  "orientation": "portrait-primary",
   "icons": [
     {
       "src": "/icon.png",
