@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand palettes (kept so existing brand-* classes keep working) */
+  --color-brand-emerald-50: #ECFDF5;
+  --color-brand-emerald-100: #D1FAE5;
+  --color-brand-emerald-200: #A7F3D0;
+  --color-brand-emerald-300: #6EE7B7;
+  --color-brand-emerald-400: #34D399;
+  --color-brand-emerald-500: #10B981;
+  --color-brand-emerald-600: #059669;
+  --color-brand-emerald-700: #047857;
+  --color-brand-emerald-800: #065F46;
+  --color-brand-emerald-900: #064E3B;
+  --color-brand-emerald-950: #022C22;
+
+  --color-brand-gold-50: #FDF8ED;
+  --color-brand-gold-100: #F9EDCF;
+  --color-brand-gold-200: #F2D99E;
+  --color-brand-gold-300: #E9C064;
+  --color-brand-gold-400: #D4A843;
+  --color-brand-gold-500: #C9952B;
+  --color-brand-gold-600: #B07A20;
+  --color-brand-gold-700: #8C5C1C;
+  --color-brand-gold-800: #6E481D;
+  --color-brand-gold-900: #5A3B1C;
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-inter), system-ui, sans-serif;
+}
+
+/* ─── Semantic tokens: components use these, never raw palette values ─── */
+:root {
+  --aj-bg: #0a0d12;
+  --aj-surface: #10151c;
+  --aj-line: #1d2530;
+  --aj-line-hover: #34414f;
+  --aj-text: #e8ecf1;
+  --aj-muted: #8b97a7;
+
+  --aj-accent: var(--color-brand-gold-400);
+  --aj-accent-hover: var(--color-brand-gold-300);
+  --aj-accent-ink: #1a1305;
+
+  /* emerald-700 so white text passes AA (emerald-600 does not) */
+  --aj-wa: var(--color-brand-emerald-700);
+  --aj-wa-hover: var(--color-brand-emerald-600);
+
+  --aj-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    background: var(--aj-bg);
+    color: var(--aj-text);
+    font-family: var(--font-sans);
+    /* clip, not hidden: keeps the sticky header working */
+    overflow-x: clip;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
+  button, a, input, select, textarea { touch-action: manipulation; }
+  :focus-visible { outline: 2px solid var(--aj-accent); outline-offset: 3px; border-radius: 6px; }
+}
+
+/* Components layer: Tailwind utilities (hover:, group-hover:) must be able to override these */
+@layer components {
+  /* ─── Text and surfaces ─── */
+  .aj-muted { color: var(--aj-muted); }
+  .aj-accent { color: var(--aj-accent); }
+  .aj-surface { background: var(--aj-surface); }
+  .aj-line { border-color: var(--aj-line); }
+
+  .aj-link { color: var(--aj-muted); transition: color 200ms var(--aj-ease); }
+  .aj-link:hover { color: var(--aj-text); }
+
+  /* ─── Buttons: one shape, three roles. Colour shift only, no scale. ─── */
+  .aj-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    padding: 0.75rem 1.5rem; border-radius: 0.75rem;
+    font-size: 0.875rem; font-weight: 600; cursor: pointer;
+    border: 1px solid transparent;
+    transition: background-color 200ms var(--aj-ease), border-color 200ms var(--aj-ease), color 200ms var(--aj-ease);
+  }
+  .aj-btn svg { transition: transform 200ms var(--aj-ease); }
+  .aj-btn:hover svg.aj-nudge { transform: translateX(3px); }
+  .aj-btn-primary { background: var(--aj-accent); color: var(--aj-accent-ink); }
+  .aj-btn-primary:hover { background: var(--aj-accent-hover); }
+  .aj-btn-ghost { border-color: var(--aj-line-hover); color: var(--aj-text); }
+  .aj-btn-ghost:hover { border-color: var(--aj-accent); color: var(--aj-accent); }
+  .aj-btn-wa { background: var(--aj-wa); color: #fff; }
+  .aj-btn-wa:hover { background: var(--aj-wa-hover); }
+
+  /* ─── Cards: border warms on hover, faint spotlight follows the pointer ─── */
+  .aj-card {
+    position: relative; overflow: hidden;
+    border: 1px solid var(--aj-line); border-radius: 1rem; background: var(--aj-surface);
+    transition: border-color 250ms var(--aj-ease);
+  }
+  .aj-card::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgb(212 168 67 / 0.08), transparent 70%);
+    transition: opacity 300ms var(--aj-ease);
+  }
+  .aj-card:hover { border-color: var(--aj-line-hover); }
+  .aj-card:hover::before { opacity: 1; }
+  .aj-card > * { position: relative; }
+
+  /* ─── One orchestrated moment: hero entrance ─── */
+  @keyframes aj-rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+  .aj-hero > * { animation: aj-rise 700ms var(--aj-ease) both; }
+  .aj-hero > :nth-child(2) { animation-delay: 80ms; }
+  .aj-hero > :nth-child(3) { animation-delay: 160ms; }
+  .aj-hero > :nth-child(4) { animation-delay: 240ms; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .aj-hero > * { animation: none; }
+    .aj-btn, .aj-btn svg, .aj-card, .aj-card::before, .aj-link { transition: none; }
+  }
+
+  /* Modal entrance */
+  @keyframes aj-fade { from { opacity: 0; } to { opacity: 1; } }
+  .aj-overlay { animation: aj-fade 250ms ease both; }
+  .aj-panel { animation: aj-rise 400ms var(--aj-ease) both; }
+  @media (prefers-reduced-motion: reduce) { .aj-overlay, .aj-panel { animation: none; } }
+
+}
