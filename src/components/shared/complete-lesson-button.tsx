@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { CheckCircle, CheckCircle2, Sparkles } from "lucide-react";
+import { CheckCircle2, Sparkles } from "lucide-react";
 
 interface CompleteLessonButtonProps {
   lessonId: string | number;
@@ -9,7 +9,7 @@ interface CompleteLessonButtonProps {
   onComplete?: () => void;
 }
 
-export function CompleteLessonButton({ lessonId, initialCompleted = false, onComplete }: CompleteLessonButtonProps) {
+export function CompleteLessonButton({ initialCompleted = false, onComplete }: CompleteLessonButtonProps) {
   const [completed, setCompleted] = useState(initialCompleted);
   const [loading, setLoading] = useState(false);
 

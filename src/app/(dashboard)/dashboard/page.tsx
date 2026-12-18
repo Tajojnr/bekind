@@ -204,8 +204,8 @@ export default function DemoStudentDashboard() {
                 />
                 <h2 className="text-xl font-extrabold sm:text-2xl">Sannu da zuwa, {firstName}!</h2>
                 <p className="mt-1 text-sm font-semibold leading-relaxed text-slate-700">
-                  {student.streak} days in a row! You're {student.progress}% through your {student.level} English
-                  journey. Keep going, you're doing great.
+                  {student.streak} days in a row! You&apos;re {student.progress}% through your {student.level} English
+                  journey. Keep going, you&apos;re doing great.
                 </p>
               </div>
 

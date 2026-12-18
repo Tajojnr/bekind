@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { User, Phone, Mail, Globe, Save, Check } from "lucide-react";
+import { Save, Check } from "lucide-react";
 
 export default function StudentSettingsPage() {
   const [saved, setSaved] = useState(false);

@@ -132,7 +132,7 @@ export default function LessonPlayerPage() {
                   />
                   {started ? (
                     <>
-                      <p className="text-base font-extrabold sm:text-lg">Mu fara! Let's begin.</p>
+                      <p className="text-base font-extrabold sm:text-lg">Mu fara! Let&apos;s begin.</p>
                       <p className="mt-1 text-xs font-semibold leading-relaxed text-slate-700 sm:text-sm">
                         Listen carefully to the vowel sounds, then repeat after me. Open the notes on the side
                         if you want to follow along.
@@ -145,7 +145,7 @@ export default function LessonPlayerPage() {
                       </p>
                       <p className="mt-1 text-xs font-semibold leading-relaxed text-slate-700 sm:text-sm">
                         Barka da zuwa! Yau zan yi bayanin bambancin sautin Turanci da Hausa. Press play when
-                        you're ready.
+                        you&apos;re ready.
                       </p>
                     </>
                   )}
@@ -220,7 +220,7 @@ export default function LessonPlayerPage() {
                 <div className="space-y-1.5 rounded-xl border border-slate-800 bg-slate-950 p-3">
                   <span className="font-bold text-amber-400">Rule 1:</span>
                   <p>
-                    Never rush the long 'ee' sound in words like <em>Meet</em>, <em>Feel</em>, or <em>Seat</em>.
+                    Never rush the long &apos;ee&apos; sound in words like <em>Meet</em>, <em>Feel</em>, or <em>Seat</em>.
                   </p>
                 </div>
               </>

@@ -194,7 +194,7 @@ export default function AdminCertificatesPage() {
           ) : (
             <>
               <p className="text-base font-extrabold sm:text-lg">Ready when you are.</p>
-              <p className="mt-1 text-sm font-medium">Enter the student's details and I'll generate the certificate.</p>
+              <p className="mt-1 text-sm font-medium">Enter the student&apos;s details and I&apos;ll generate the certificate.</p>
             </>
           )}
         </MrAjSpeaker>

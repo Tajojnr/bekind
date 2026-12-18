@@ -15,7 +15,6 @@ import {
   CheckCircle,
   Clock,
   BarChart3,
-  ArrowRight,
 } from "lucide-react";
 
 type Pose = "welcome" | "excited";

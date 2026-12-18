@@ -142,7 +142,7 @@ export default function CourseDetailsPage() {
                 {progress}% an gama. Ci gaba da haka!
               </p>
               <p className="mt-1 text-xs font-semibold leading-relaxed text-slate-700 sm:text-sm">
-                You've finished {doneCount} of {course.lessons.length} lessons.
+                You&apos;ve finished {doneCount} of {course.lessons.length} lessons.
                 {currentLesson && (
                   <>
                     {" "}Next up: <span className="font-extrabold">{currentLesson.title}</span>

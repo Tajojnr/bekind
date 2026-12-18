@@ -94,7 +94,7 @@ export default function StudentCertificatesPage() {
               />
               <p className="text-base font-extrabold sm:text-lg">Mabruk, Aisha! Kin cancanci wannan takarda.</p>
               <p className="mt-1 text-xs font-semibold leading-relaxed text-slate-700 sm:text-sm">
-                You passed with Distinction. I'm proud of you! Download your certificate or share it with your
+                You passed with Distinction. I&apos;m proud of you! Download your certificate or share it with your
                 employer.
               </p>
             </div>

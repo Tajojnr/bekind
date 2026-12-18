@@ -1,7 +1,7 @@
 // src/middleware.ts
-import { NextResponse, type NextRequest } from "next/server";
+import { NextResponse } from "next/server";
 
-export async function middleware(request: NextRequest) {
+export async function middleware() {
   // Demo Mode: Allow all routes without checking Supabase credentials
   return NextResponse.next();
 }

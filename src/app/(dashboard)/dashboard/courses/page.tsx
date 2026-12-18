@@ -8,10 +8,7 @@ import {
   CheckCircle2, 
   Download, 
   Clock, 
-  Award, 
   Sparkles,
-  ArrowRight,
-  FileText,
   Volume2
 } from "lucide-react";
 
