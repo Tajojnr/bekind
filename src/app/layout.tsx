@@ -19,10 +19,10 @@ const display = Bricolage_Grotesque({
   display: "swap",
 });
 
-const siteTitle = "AJ Academy | Learn English & Hausa with Mr. AJ";
+const siteTitle = "Be-Kind English Academy | Learn English from Scratch";
 const siteDescription =
-  "Learn fluent English with clear Hausa explanations, or master conversational Hausa from scratch with Adam Jeta (Mr. AJ). Interactive lessons, live clinics, and level quizzes.";
-const siteUrl = "https://ajacademy.ng"; // Replace with your production or Vercel URL
+  "Build confident English communication from the alphabet up with Be-Kind English Academy's 3-month foundation programme.";
+const siteUrl = "https://bekindacademy.com";
 
 export const viewport: Viewport = {
   themeColor: "#0a0d12",
@@ -36,21 +36,20 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: siteTitle,
-    template: "%s | AJ Academy",
+    template: "%s | Be-Kind English Academy",
   },
   description: siteDescription,
-  applicationName: "AJ Academy",
-  authors: [{ name: "Adam Jeta (Mr. AJ)", url: siteUrl }],
-  creator: "Adam Jeta",
-  publisher: "AJ Academy",
+  applicationName: "Be-Kind English Academy",
+  authors: [{ name: "Be-Kind English Academy", url: siteUrl }],
+  creator: "Be-Kind English Academy",
+  publisher: "Be-Kind English Academy",
   keywords: [
-    "Learn English with Hausa",
-    "Koyi Turanci da Hausa",
-    "Learn Hausa Online",
-    "Mr AJ English Academy",
-    "Adam Jeta",
-    "Spoken English Nigeria",
-    "Hausa Language Course",
+    "Be-Kind English Academy",
+    "Learn English from scratch",
+    "English foundation programme",
+    "Spoken English",
+    "English phonics",
+    "English communication",
   ],
   alternates: {
     canonical: "/",
@@ -59,16 +58,16 @@ export const metadata: Metadata = {
     title: siteTitle,
     description: siteDescription,
     url: siteUrl,
-    siteName: "AJ Academy",
+    siteName: "Be-Kind English Academy",
     locale: "en_NG",
     type: "website",
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/opengraph-image",
         width: 1200,
         height: 630,
-        type: "image/jpeg",
-        alt: "AJ Academy — Learn English and Hausa with Mr. AJ",
+        type: "image/png",
+        alt: "Be-Kind English Academy — Learn. Speak. Communicate.",
       },
     ],
   },
@@ -76,8 +75,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteTitle,
     description: siteDescription,
-    images: ["/og-image.jpg"],
-    creator: "@ajacademy",
+    images: ["/opengraph-image"],
   },
   icons: {
     icon: [
